@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Orquestrador de Estudos / Trabalho / Desenho</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: #0f172a;
+      color: #e5e7eb;
+      display: flex;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 1100px;
+      background: rgba(15, 23, 42, 0.95);
+      border-radius: 16px;
+      padding: 24px 24px 32px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+    }
+
+    h1 {
+      font-size: 1.6rem;
+      margin: 0 0 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    h1 span.logo {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #4f46e5, #06b6d4);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      color: #9ca3af;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .subtitle span.badge {
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      align-self: center;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1.7fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: rgba(15, 23, 42, 0.8);
+      border-radius: 12px;
+      padding: 16px 16px 18px;
+      border: 1px solid rgba(51, 65, 85, 0.9);
+    }
+
+    .card h2 {
+      font-size: 1.1rem;
+      margin: 0 0 12px;
+      color: #e5e7eb;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      margin-bottom: 4px;
+      color: #cbd5f5;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    textarea,
+    select {
+      width: 100%;
+      border-radius: 8px;
+      padding: 8px 10px;
+      border: 1px solid rgba(75, 85, 99, 0.9);
+      background: #020617;
+      color: #e5e7eb;
+      font-size: 0.9rem;
+      resize: vertical;
+    }
+
+    textarea {
+      min-height: 80px;
+      max-height: 200px;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      outline: 2px solid #4f46e5;
+      outline-offset: 1px;
+      border-color: transparent;
+    }
+
+    .field {
+      margin-bottom: 10px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .pill {
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      font-size: 0.75rem;
+      color: #cbd5f5;
+    }
+
+    .btn-primary,
+    .btn-secondary,
+    .btn-ghost,
+    .btn-small {
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .btn-primary {
+      border: none;
+      background: linear-gradient(135deg, #4f46e5, #06b6d4);
+      color: #eef2ff;
+      font-weight: 500;
+    }
+
+    .btn-secondary {
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: transparent;
+      color: #cbd5f5;
+    }
+
+    .btn-ghost {
+      border: none;
+      background: transparent;
+      color: #9ca3af;
+      padding-inline: 6px;
+    }
+
+    .btn-small {
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: rgba(15, 23, 42, 0.9);
+      color: #cbd5f5;
+      padding: 4px 10px;
+      font-size: 0.75rem;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.05);
+    }
+
+    .btn-secondary:hover,
+    .btn-small:hover {
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .section {
+      margin-bottom: 14px;
+      border-bottom: 1px dashed rgba(51, 65, 85, 0.8);
+      padding-bottom: 10px;
+    }
+
+    .section:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+      margin-bottom: 0;
+    }
+
+    .section h3 {
+      font-size: 0.95rem;
+      margin: 0 0 4px;
+      color: #e5e7eb;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .section small {
+      color: #9ca3af;
+      font-size: 0.8rem;
+    }
+
+    .section pre {
+      background: #020617;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.78rem;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      border: 1px solid rgba(31, 41, 55, 0.9);
+      margin-top: 6px;
+      max-height: 250px;
+      overflow-y: auto;
+    }
+
+    .apps-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .app-tag {
+      font-size: 0.75rem;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      font-size: 0.75rem;
+      color: #9ca3af;
+      margin-top: 4px;
+    }
+
+    .chips span {
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+    }
+
+    .footer-note {
+      margin-top: 16px;
+      font-size: 0.75rem;
+      color: #6b7280;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .status {
+      font-size: 0.75rem;
+      color: #a5b4fc;
+      margin-left: 6px;
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+      justify-content: flex-end;
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-top: 6px;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      padding: 4px 8px;
+      border-radius: 8px;
+      border: 1px solid rgba(51, 65, 85, 0.9);
+      background: rgba(15, 23, 42, 0.7);
+      cursor: pointer;
+    }
+
+    .history-item:hover {
+      background: rgba(30, 64, 175, 0.4);
+    }
+
+    .history-item span.topic {
+      font-weight: 500;
+    }
+
+    .history-item span.meta {
+      color: #9ca3af;
+      font-size: 0.75rem;
+    }
+
+    /* Pomodoro */
+    .pomodoro-card {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(51, 65, 85, 0.8);
+    }
+
+    .pomodoro-display {
+      font-variant-numeric: tabular-nums;
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin: 4px 0;
+    }
+
+    .pomodoro-label {
+      font-size: 0.8rem;
+      color: #9ca3af;
+    }
+
+    .pomodoro-buttons {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .pomodoro-mode-chip {
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(96, 165, 250, 0.6);
+      color: #bfdbfe;
+      margin-left: 4px;
+    }
+
+    /* Print layout */
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .app {
+        box-shadow: none;
+        border-radius: 0;
+        border: none;
+        max-width: 100%;
+      }
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .card:first-of-type,
+      .apps-row,
+      .chips,
+      .footer-note,
+      .top-actions {
+        display: none !important;
+      }
+      .card {
+        border: none;
+        background: #ffffff;
+        color: #000000;
+      }
+      .section pre {
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <h1>
+      <span class="logo">✦</span>
+      Orquestrador de Sessões
+    </h1>
+    <div class="subtitle">
+      <span>Use Obsidian, GoodNotes, Freeform, ChatGPT e Anki em conjunto, com plano guiado.</span>
+      <span class="badge">PWA + Pomodoro + Histórico</span>
+    </div>
+
+    <div class="grid">
+      <!-- LADO ESQUERDO: FORM + POMODORO -->
+      <div class="card">
+        <h2>Configurar sessão</h2>
+
+        <div class="field">
+          <label for="mode">Modo de foco</label>
+          <select id="mode">
+            <option value="estudo">Estudo</option>
+            <option value="trabalho">Trabalho</option>
+            <option value="desenho">Desenho</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="topic">Tema / Projeto / Foco principal</label>
+          <input id="topic" type="text" placeholder="Ex.: Óptica (ENEM) / Projeto X / Estudo de anatomia" />
+        </div>
+
+        <div class="field">
+          <label for="goal">Objetivo da sessão</label>
+          <textarea id="goal" placeholder="Ex.: Entender leis da refração e resolver 10 questões."></textarea>
+        </div>
+
+        <div class="field">
+          <label for="time">Tempo disponível (minutos)</label>
+          <input id="time" type="number" min="10" max="600" step="5" value="60" />
+        </div>
+
+        <div class="field">
+          <label for="difficulty">Nível de dificuldade do tema</label>
+          <select id="difficulty">
+            <option value="baixo">Baixo</option>
+            <option value="medio" selected>Médio</option>
+            <option value="alto">Alto</option>
+          </select>
+        </div>
+
+        <div class="pill-row">
+          <div class="pill">Obsidian = planejamento & registro</div>
+          <div class="pill">GoodNotes = caderno / desenho</div>
+          <div class="pill">Freeform = mapa mental</div>
+          <div class="pill">ChatGPT = tutor & exercícios</div>
+          <div class="pill">Anki = memória de longo prazo</div>
+        </div>
+
+        <div>
+          <button class="btn-primary" id="generateBtn">
+            ⚙️ Gerar plano da sessão
+          </button>
+          <button class="btn-secondary" id="clearBtn">
+            🧹 Limpar
+          </button>
+          <span class="status" id="status"></span>
+        </div>
+
+        <!-- Pomodoro -->
+        <div class="pomodoro-card">
+          <h2>⏱️ Pomodoro</h2>
+          <div class="pomodoro-label">
+            Timer simples para focar. Padrão: 25 min foco / 5 min pausa.
+            <span class="pomodoro-mode-chip" id="pomodoroModeChip">Foco</span>
+          </div>
+          <div class="pomodoro-display" id="pomodoroDisplay">25:00</div>
+          <div class="pomodoro-buttons">
+            <button class="btn-small" id="pomodoroStart">▶️ Iniciar</button>
+            <button class="btn-small" id="pomodoroPause">⏸️ Pausar</button>
+            <button class="btn-small" id="pomodoroReset">🔁 Resetar</button>
+            <button class="btn-small" id="pomodoroToggleMode">🔄 Foco/Pausa</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- LADO DIREITO: RESULTADOS + HISTÓRICO -->
+      <div class="card">
+        <div class="top-actions">
+          <button class="btn-small" id="exportPdfBtn">🖨️ Exportar plano em PDF</button>
+          <button class="btn-small" id="installBtn" style="display:none;">📲 Instalar app</button>
+        </div>
+
+        <h2>Plano gerado</h2>
+
+        <div id="output">
+          <div class="section">
+            <h3>Como usar cada app nesta sessão</h3>
+            <small>Passo a passo prático, adaptado para o modo escolhido.</small>
+            <pre id="appsPlan">(preencha os campos à esquerda e clique em "Gerar plano da sessão")</pre>
+          </div>
+
+          <div class="section">
+            <h3>Template de nota para o Obsidian</h3>
+            <small>Copie e cole em uma nova nota no seu cofre do Obsidian.</small>
+            <pre id="obsidianTemplate"></pre>
+          </div>
+
+          <div class="section">
+            <h3>Link sugerido para abrir no Obsidian</h3>
+            <small>Ajuste o nome do vault/pasta conforme seu setup.</small>
+            <pre id="obsidianLink"></pre>
+          </div>
+
+          <div class="section">
+            <h3>Prompts prontos para usar no ChatGPT</h3>
+            <small>Copie, ajuste o que quiser e cole aqui no ChatGPT.</small>
+            <pre id="chatgptPrompts"></pre>
+          </div>
+
+          <div class="section">
+            <h3>Checklist de fechamento + Anki</h3>
+            <small>Ao terminar a sessão, use isso como revisão rápida.</small>
+            <pre id="closingChecklist"></pre>
+          </div>
+
+          <div class="section">
+            <h3>Histórico de sessões</h3>
+            <small>As sessões geradas ficam salvas localmente. Clique para recarregar.</small>
+            <div class="history-list" id="historyList"></div>
+            <button class="btn-ghost" id="clearHistoryBtn">🧼 Limpar histórico</button>
+          </div>
+
+          <div class="apps-row">
+            <span class="app-tag">🧠 Obsidian</span>
+            <span class="app-tag">📒 GoodNotes</span>
+            <span class="app-tag">🗺️ Freeform</span>
+            <span class="app-tag">🤖 ChatGPT</span>
+            <span class="app-tag">🎴 Anki</span>
+          </div>
+
+          <div class="chips">
+            <span>localStorage on</span>
+            <span>Histórico</span>
+            <span>Pomodoro</span>
+            <span>PWA-ready</span>
+            <span>single page</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      <span>Tudo roda no seu navegador. Nenhum dado é enviado para servidor.</span>
+      <span>Para instalar como app: sirva estes arquivos via HTTPS/localhost e use o botão "Instalar app".</span>
+    </div>
+  </div>
+
+  <script>
+    // ======= CONFIGURAÇÃO OBSIDIAN =======
+    // Se quiser, troque pelo nome do seu vault e caminho padrão:
+    const OBSIDIAN_VAULT_NAME = "SEU_VAULT"; // ex.: "Estudos"
+    const OBSIDIAN_BASE_PATH = ""; // ex.: "Estudos/Sessoes" (sem barra inicial)
+
+    // ======= ELEMENTOS =======
+    const modeEl = document.getElementById("mode");
+    const topicEl = document.getElementById("topic");
+    const goalEl = document.getElementById("goal");
+    const timeEl = document.getElementById("time");
+    const difficultyEl = document.getElementById("difficulty");
+
+    const appsPlanEl = document.getElementById("appsPlan");
+    const obsidianTemplateEl = document.getElementById("obsidianTemplate");
+    const chatgptPromptsEl = document.getElementById("chatgptPrompts");
+    const closingChecklistEl = document.getElementById("closingChecklist");
+    const obsidianLinkEl = document.getElementById("obsidianLink");
+
+    const statusEl = document.getElementById("status");
+    const generateBtn = document.getElementById("generateBtn");
+    const clearBtn = document.getElementById("clearBtn");
+    const exportPdfBtn = document.getElementById("exportPdfBtn");
+    const historyListEl = document.getElementById("historyList");
+    const clearHistoryBtn = document.getElementById("clearHistoryBtn");
+    const installBtn = document.getElementById("installBtn");
+
+    // Pomodoro
+    const pomodoroDisplay = document.getElementById("pomodoroDisplay");
+    const pomodoroModeChip = document.getElementById("pomodoroModeChip");
+    const pomodoroStartBtn = document.getElementById("pomodoroStart");
+    const pomodoroPauseBtn = document.getElementById("pomodoroPause");
+    const pomodoroResetBtn = document.getElementById("pomodoroReset");
+    const pomodoroToggleModeBtn = document.getElementById("pomodoroToggleMode");
+
+    const STORAGE_KEY = "orquestrador_sessao_v1";
+    const HISTORY_KEY = "orquestrador_hist_v1";
+
+    let deferredPrompt = null;
+
+    // ======= STATE: FORM =======
+    function saveState() {
+      const state = {
+        mode: modeEl.value,
+        topic: topicEl.value,
+        goal: goalEl.value,
+        time: timeEl.value,
+        difficulty: difficultyEl.value,
+      };
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        statusEl.textContent = "Estado salvo localmente.";
+      } catch (e) {
+        statusEl.textContent = "Não foi possível salvar localmente (localStorage desativado?).";
+      }
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const state = JSON.parse(raw);
+        if (!state) return;
+
+        if (state.mode) modeEl.value = state.mode;
+        if (state.topic) topicEl.value = state.topic;
+        if (state.goal) goalEl.value = state.goal;
+        if (state.time) timeEl.value = state.time;
+        if (state.difficulty) difficultyEl.value = state.difficulty;
+
+        statusEl.textContent = "Último estado carregado.";
+      } catch (e) {
+        statusEl.textContent = "";
+      }
+    }
+
+    // ======= LABELS POR MODO =======
+    function buildModeLabels(mode) {
+      if (mode === "trabalho") {
+        return {
+          labelTema: "Projeto",
+          labelSessao: "sessão de trabalho",
+          labelCoisa: "tarefa",
+        };
+      }
+      if (mode === "desenho") {
+        return {
+          labelTema: "Foco de estudo de desenho",
+          labelSessao: "sessão de desenho",
+          labelCoisa: "estudo",
+        };
+      }
+      return {
+        labelTema: "Matéria / Tema",
+        labelSessao: "sessão de estudo",
+        labelCoisa: "exercício",
+      };
+    }
+
+    // ======= GERADORES DE CONTEÚDO =======
+    function generateAppsPlan(mode, topic, goal, time, difficulty) {
+      const labels = buildModeLabels(mode);
+      const minutos = time || "60";
+      const dificuldadeTxt =
+        difficulty === "alto"
+          ? "Tema difícil → mais pausas e exemplos práticos."
+          : difficulty === "medio"
+          ? "Tema médio → equilíbrio entre teoria e prática."
+          : "Tema leve → foque em quantidade de prática.";
+      const modoFrase =
+        mode === "trabalho"
+          ? "trabalho focado"
+          : mode === "desenho"
+          ? "estudo de desenho"
+          : "estudo de conteúdo";
+
+      return (
+`1) Obsidian – planejar e registrar (${labels.labelSessao})
+- Crie ou abra a nota do dia.
+- Anote:
+  • ${labels.labelTema}: ${topic || "[preencher]"}
+  • Objetivo: ${goal || "[definir objetivo]"}
+  • Tempo: ${minutos} min
+- Liste 3 resultados que você quer ao final dessa sessão.
+
+2) GoodNotes – mão na massa
+- Abra o caderno correspondente a "${topic || "seu tema"}".
+- Durante a ${labels.labelSessao}, faça:
+  • Anotações principais.
+  • Marque com ⭐ tudo o que precisar virar memória (definições, fórmulas, regras, processos).
+  • Registre exemplos resolvidos / sketches / rascunhos.
+- Se for ${modoFrase}, pense:
+  • "Como eu explicaria isso para alguém?" e anote.
+
+3) Freeform – quadro visual
+- Crie um quadro "Mapa de ${topic || "tema"}".
+- No centro, coloque o tema principal.
+- Crie ramos para:
+  • Conceitos principais.
+  • Subtópicos importantes.
+  • Exemplos, casos ou referências visuais.
+- Se estiver travado, desenhe ou escreva rascunhos sem se preocupar com beleza, apenas clareza.
+
+4) ChatGPT – tutor ao vivo
+- Use durante ou depois da leitura.
+- Exemplos de uso:
+  • Pedir explicações simples sobre partes difíceis.
+  • Pedir exercícios/ideias de prática.
+  • Pedir um resumo do que é essencial memorizar para Anki.
+
+5) Anki – transformar o importante em memória
+- Ao final da sessão, volte no GoodNotes e procure tudo o que marcou com ⭐.
+- Para cada ponto pergunte:
+  • "Preciso lembrar disso de cabeça?"
+- Se sim, crie cartões:
+  • Pergunta–resposta para conceitos.
+  • Cloze (preencher lacunas) para fórmulas, passos e frases.
+
+Notas rápidas:
+- Tempo total: ~${minutos} min.
+- Dificuldade percebida: ${dificuldadeTxt}
+`
+      );
+    }
+
+    function generateObsidianTemplate(mode, topic, goal, time) {
+      const labels = buildModeLabels(mode);
+      const hoje = new Date();
+      const data = hoje.toISOString().slice(0, 10);
+
+      return (
+`# ${labels.labelSessao} - ${data}
+
+${labels.labelTema}: ${topic || "[tema]"}
+Objetivo da sessão:
+- ${goal || "[descreva o que quer alcançar]"}
+
+Tempo disponível: ${time || "60"} min
+
+## Plano rápido
+- [ ] Aquecer / revisar rapidamente o que já sei sobre o tema
+- [ ] Ler / assistir material principal
+- [ ] Registrar pontos importantes no GoodNotes (marcar ⭐ para Anki)
+- [ ] Organizar ideias no Freeform
+- [ ] Tirar dúvidas com ChatGPT
+- [ ] Criar cartões Anki essenciais
+
+## O que eu estudei / fiz
+- 
+
+## Dúvidas que ficaram
+- 
+
+## Cartões Anki criados
+- [ ] Conceitos principais
+- [ ] Fórmulas / regras
+- [ ] Erros que cometi e quero evitar
+
+## Próxima ação concreta
+- [ ] [Ex.: revisar Anki desse tema amanhã / continuar lista de exercícios / fazer um novo estudo de referência]`
+      );
+    }
+
+    function generateChatGPTPrompts(mode, topic, goal, difficulty) {
+      const contexto =
+        mode === "trabalho"
+          ? "trabalho em um projeto profissional"
+          : mode === "desenho"
+          ? "estudo de desenho"
+          : "estudo para provas / concursos / faculdade";
+      const nivel =
+        difficulty === "alto"
+          ? "O tema é difícil para mim, então use exemplos bem concretos."
+          : difficulty === "medio"
+          ? "Tenho noção básica do tema, mas ainda com lacunas relevantes."
+          : "O tema é relativamente tranquilo para mim, quero mais prática do que teoria.";
+
+      return (
+`1) Entender o conteúdo
+"ChatGPT, aja como um tutor paciente. Estou em um contexto de ${contexto}.
+O tema é: "${topic || "[tema]"}".
+Meu objetivo nessa sessão é: "${goal || "[objetivo]"}".
+Explique o tema em etapas, do mais básico ao mais avançado, usando linguagem simples.
+${nivel}
+No final, faça um pequeno resumo em bullet points com o que eu preciso realmente lembrar."
+
+2) Gerar exercícios / tarefas práticas
+"Crie uma lista de exercícios práticos sobre o tema "${topic || "[tema]"}" alinhada com meu objetivo: "${goal || "[objetivo]"}".
+Organize em:
+- exercícios básicos,
+- intermediários,
+- desafiadores.
+Inclua gabarito ou exemplo de resposta logo abaixo de cada um."
+
+3) Preparar conteúdo para o Anki
+"Com base neste resumo (vou colar abaixo), gere cartões no formato:
+- pergunta–resposta
+- e alguns cartões de lacuna (cloze deletion),
+focados no que é mais importante memorizar.
+Formato de saída:
+Q: ...
+A: ...
+Ou:
+Texto com {{lacuna}} para eu usar no Anki."
+
+4) Revisar e apontar lacunas
+"Vou te enviar minhas anotações da sessão sobre '${topic || "[tema]"}'.
+Leia e me diga:
+1) O que está claro e bem entendido.
+2) O que parece incompleto ou confuso.
+3) O que eu deveria revisar amanhã em 10 minutos."
+
+5) Plano de continuidade
+"Com base no que fiz hoje sobre '${topic || "[tema]"}' e no meu objetivo geral:
+'${goal || "[objetivo mais amplo se houver]"}',
+monte um plano de 3 próximas sessões, cada uma com:
+- foco principal,
+- tempo estimado,
+- atividades sugeridas,
+indicando em quais momentos usar Anki, Obsidian, GoodNotes e Freeform."`
+      );
+    }
+
+    function generateClosingChecklist(mode, topic) {
+      const labels = buildModeLabels(mode);
+      return (
+`Ao finalizar a sessão (${labels.labelSessao} de "${topic || "[tema]"}"):
+
+1) Revisão relâmpago (3–5 min)
+- Abra suas anotações no GoodNotes.
+- Passe o olho nos pontos marcados com ⭐.
+- Pergunte: "Se eu parasse agora, o que eu realmente levo comigo?"
+
+2) Anki (10–15 min)
+- Transforme os itens ⭐ em cartões:
+  • Conceitos / definições.
+  • Regras / fórmulas / passos.
+  • Erros que cometeu hoje e quer evitar.
+- Não crie cartões demais: foque no essencial que gera resultado.
+
+3) Obsidian – registrar a sessão
+- Na nota da sessão:
+  • Escreva em 2–3 frases o que você aprendeu de verdade.
+  • Liste as principais dificuldades.
+  • Marque o que funcionou bem (técnicas, horários, ambiente).
+
+4) Próxima sessão
+- Defina só UMA próxima ação concreta, ex.:
+  • "Rever os cartões Anki deste tema amanhã."
+  • "Fazer mais 10 exercícios do tipo que errei hoje."
+  • "Fazer novo estudo de desenho focando em luz e sombra."
+
+5) Checagem rápida de sensação
+- Em uma escala de 1 a 5, como você se sente em relação a "${topic || "o tema"}" após essa sessão?
+  • 1 = totalmente perdido; 5 = consigo explicar para alguém.
+- Anote essa nota na sua nota do Obsidian.`
+      );
+    }
+
+    function generateObsidianLink(mode, topic) {
+      const labels = buildModeLabels(mode);
+      const hoje = new Date();
+      const data = hoje.toISOString().slice(0, 10);
+      const safeTopic = topic || labels.labelSessao;
+      const fileName = encodeURIComponent((OBSIDIAN_BASE_PATH ? OBSIDIAN_BASE_PATH + "/" : "") + data + " - " + safeTopic);
+      const vaultPart = OBSIDIAN_VAULT_NAME
+        ? "vault=" + encodeURIComponent(OBSIDIAN_VAULT_NAME) + "&"
+        : "";
+      const url = "obsidian://open?" + vaultPart + "file=" + fileName;
+
+      return (
+`URL (ajuste se necessário):
+${url}
+
+Dicas:
+- Troque "SEU_VAULT" pelo nome real do seu vault no código (const OBSIDIAN_VAULT_NAME).
+- Ajuste OBSIDIAN_BASE_PATH se quiser salvar em uma subpasta específica.
+- Use este link em atalhos, lançadores ou no navegador para abrir a nota no Obsidian.`
+      );
+    }
+
+    // ======= HISTÓRICO =======
+    function loadHistory() {
+      try {
+        const raw = localStorage.getItem(HISTORY_KEY);
+        if (!raw) return [];
+        const hist = JSON.parse(raw);
+        if (!Array.isArray(hist)) return [];
+        return hist;
+      } catch {
+        return [];
+      }
+    }
+
+    function saveHistoryList(list) {
+      try {
+        localStorage.setItem(HISTORY_KEY, JSON.stringify(list));
+      } catch {}
+    }
+
+    function addToHistory(session) {
+      const list = loadHistory();
+      list.unshift(session);
+      const trimmed = list.slice(0, 30);
+      saveHistoryList(trimmed);
+      renderHistory(trimmed);
+    }
+
+    function renderHistory(listOpt) {
+      const list = listOpt || loadHistory();
+      historyListEl.innerHTML = "";
+      if (!list.length) {
+        const empty = document.createElement("div");
+        empty.textContent = "Nenhuma sessão salva ainda.";
+        empty.style.fontSize = "0.8rem";
+        empty.style.color = "#6b7280";
+        historyListEl.appendChild(empty);
+        return;
+      }
+
+      list.forEach((s) => {
+        const div = document.createElement("button");
+        div.type = "button";
+        div.className = "history-item";
+        const topic = s.topic || "(sem tema)";
+        const modeLabel =
+          s.mode === "trabalho" ? "Trabalho" : s.mode === "desenho" ? "Desenho" : "Estudo";
+        const date = new Date(s.timestamp || Date.now());
+        const dateStr = date.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" });
+        div.innerHTML = `
+          <span class="topic">${topic}</span>
+          <span class="meta">${modeLabel} • ${dateStr} • ${s.time || 60} min</span>
+        `;
+        div.addEventListener("click", () => {
+          modeEl.value = s.mode;
+          topicEl.value = s.topic;
+          goalEl.value = s.goal;
+          timeEl.value = s.time;
+          difficultyEl.value = s.difficulty || "medio";
+          saveState();
+          generatePlan(); // Regenera o plano com base nesta sessão
+        });
+        historyListEl.appendChild(div);
+      });
+    }
+
+    // ======= GERAÇÃO PRINCIPAL =======
+    function generatePlan() {
+      const mode = modeEl.value;
+      const topic = topicEl.value.trim();
+      const goal = goalEl.value.trim();
+      const time = timeEl.value.trim();
+      const difficulty = difficultyEl.value;
+
+      const appsPlan = generateAppsPlan(mode, topic, goal, time, difficulty);
+      const obsTemplate = generateObsidianTemplate(mode, topic, goal, time);
+      const prompts = generateChatGPTPrompts(mode, topic, goal, difficulty);
+      const checklist = generateClosingChecklist(mode, topic);
+      const obsLink = generateObsidianLink(mode, topic);
+
+      appsPlanEl.textContent = appsPlan;
+      obsidianTemplateEl.textContent = obsTemplate;
+      chatgptPromptsEl.textContent = prompts;
+      closingChecklistEl.textContent = checklist;
+      obsidianLinkEl.textContent = obsLink;
+
+      const session = {
+        id: Date.now(),
+        timestamp: Date.now(),
+        mode,
+        topic,
+        goal,
+        time,
+        difficulty,
+      };
+      addToHistory(session);
+
+      saveState();
+      statusEl.textContent = "Plano gerado e salvo no histórico.";
+    }
+
+    function clearAll() {
+      topicEl.value = "";
+      goalEl.value = "";
+      timeEl.value = "60";
+      difficultyEl.value = "medio";
+      appsPlanEl.textContent = '(preencha os campos à esquerda e clique em "Gerar plano da sessão")';
+      obsidianTemplateEl.textContent = "";
+      chatgptPromptsEl.textContent = "";
+      closingChecklistEl.textContent = "";
+      obsidianLinkEl.textContent = "";
+      statusEl.textContent = "Campos limpos.";
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch {}
+    }
+
+    function clearHistory() {
+      saveHistoryList([]);
+      renderHistory([]);
+      statusEl.textContent = "Histórico limpo.";
+    }
+
+    // ======= EXPORTAR PDF (PRINT) =======
+    function exportPdf() {
+      window.print();
+    }
+
+    // ======= POMODORO =======
+    let pomodoroMode = "focus"; // "focus" ou "break"
+    let pomodoroSeconds = 25 * 60;
+    let pomodoroInterval = null;
+
+    function updatePomodoroDisplay() {
+      const m = String(Math.floor(pomodoroSeconds / 60)).padStart(2, "0");
+      const s = String(pomodoroSeconds % 60).padStart(2, "0");
+      pomodoroDisplay.textContent = `${m}:${s}`;
+      pomodoroModeChip.textContent = pomodoroMode === "focus" ? "Foco" : "Pausa";
+    }
+
+    function setPomodoroMode(mode) {
+      pomodoroMode = mode;
+      pomodoroSeconds = pomodoroMode === "focus" ? 25 * 60 : 5 * 60;
+      updatePomodoroDisplay();
+    }
+
+    function startPomodoro() {
+      if (pomodoroInterval) return;
+      pomodoroInterval = setInterval(() => {
+        pomodoroSeconds--;
+        if (pomodoroSeconds <= 0) {
+          clearInterval(pomodoroInterval);
+          pomodoroInterval = null;
+          try {
+            const ctx = new (window.AudioContext || window.webkitAudioContext)();
+            const osc = ctx.createOscillator();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(880, ctx.currentTime);
+            osc.connect(ctx.destination);
+            osc.start();
+            setTimeout(() => {
+              osc.stop();
+              ctx.close();
+            }, 400);
+          } catch {}
+          if (pomodoroMode === "focus") {
+            setPomodoroMode("break");
+          } else {
+            setPomodoroMode("focus");
+          }
+        } else {
+          updatePomodoroDisplay();
+        }
+      }, 1000);
+    }
+
+    function pausePomodoro() {
+      if (pomodoroInterval) {
+        clearInterval(pomodoroInterval);
+        pomodoroInterval = null;
+      }
+    }
+
+    function resetPomodoro() {
+      pausePomodoro();
+      setPomodoroMode("focus");
+    }
+
+    function togglePomodoroMode() {
+      const newMode = pomodoroMode === "focus" ? "break" : "focus";
+      pausePomodoro();
+      setPomodoroMode(newMode);
+    }
+
+    // ======= PWA: service worker + install prompt =======
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker
+          .register("sw.js")
+          .catch(() => {});
+      });
+    }
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      if (installBtn) {
+        installBtn.style.display = "inline-flex";
+      }
+    });
+
+    if (installBtn) {
+      installBtn.addEventListener("click", async () => {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        installBtn.style.display = "none";
+      });
+    }
+
+    // ======= EVENTOS =======
+    generateBtn.addEventListener("click", generatePlan);
+    clearBtn.addEventListener("click", clearAll);
+    exportPdfBtn.addEventListener("click", exportPdf);
+    clearHistoryBtn.addEventListener("click", clearHistory);
+
+    modeEl.addEventListener("change", saveState);
+    topicEl.addEventListener("input", saveState);
+    goalEl.addEventListener("input", saveState);
+    timeEl.addEventListener("input", saveState);
+    difficultyEl.addEventListener("change", saveState);
+
+    // Pomodoro events
+    pomodoroStartBtn.addEventListener("click", startPomodoro);
+    pomodoroPauseBtn.addEventListener("click", pausePomodoro);
+    pomodoroResetBtn.addEventListener("click", resetPomodoro);
+    pomodoroToggleModeBtn.addEventListener("click", togglePomodoroMode);
+
+    // Init
+    loadState();
+    renderHistory();
+    setPomodoroMode("focus");
+  </script>
+</body>
+</html>
